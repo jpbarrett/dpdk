@@ -330,8 +330,11 @@ static int ice_set_dvm(struct ice_hw *hw)
 		return status;
 	}
 
-	status = ice_aq_set_port_params(hw->port_info, 0, false, false, true,
-					NULL);
+	//original call:
+	//status = ice_aq_set_port_params(hw->port_info, 0, false, false, true, NULL);
+
+	//enable store-bad-packet (SBP) mode
+	status = ice_aq_set_port_params(hw->port_info, 0, true, false, true, NULL);
 	if (status) {
 		ice_debug(hw, ICE_DBG_INIT, "Failed to set port in double VLAN mode, status %d\n",
 			  status);
@@ -357,7 +360,11 @@ static int ice_set_svm(struct ice_hw *hw)
 	struct ice_aqc_set_vlan_mode *set_params;
 	int status;
 
-	status = ice_aq_set_port_params(hw->port_info, 0, false, false, false, NULL);
+	//original call:
+	//status = ice_aq_set_port_params(hw->port_info, 0, false, false, false, NULL);
+
+	//enable store-bad-packet (SBP) mode
+	status = ice_aq_set_port_params(hw->port_info, 0, true, false, false, NULL);
 	if (status) {
 		ice_debug(hw, ICE_DBG_INIT, "Failed to set port parameters for single VLAN mode\n");
 		return status;
